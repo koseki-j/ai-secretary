@@ -80,7 +80,7 @@ class GmailClient {
       const results = [];
       for (const item of items) {
         const msg = await gmail.users.messages.get({ userId: 'me', id: item.id, format: 'metadata',
-          metadataHeaders: ['From', 'Subject', 'Date'] });
+          metadataHeaders: ['From', 'Subject', 'Date', 'List-Unsubscribe'] });
         const headers = msg?.data?.payload?.headers || [];
         results.push({
           id: msg?.data?.id,
@@ -89,6 +89,8 @@ class GmailClient {
           subject: getHeader(headers, 'Subject'),
           snippet: msg?.data?.snippet || '',
           date: getHeader(headers, 'Date'),
+          isList: !!getHeader(headers, 'List-Unsubscribe'), // メルマガ・広告（配信停止リンク付き）
+          category: (msg?.data?.labelIds || []).find(l => l.startsWith('CATEGORY_')) || '',
         });
       }
       return results;

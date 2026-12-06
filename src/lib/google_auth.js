@@ -68,7 +68,8 @@ function checkTokenHealth() {
     }
 
     // refresh_token_created_at ベースのチェック（フォールバック）
-    if (tokenJson.refresh_token_created_at) {
+    // OAuthアプリが本番モードならrefresh_tokenに日数の期限はないので、経過日数の警告はしない（失効時はINVALID_GRANTで通知される）
+    if (process.env.GOOGLE_OAUTH_PRODUCTION !== 'true' && tokenJson.refresh_token_created_at) {
       const age = Date.now() - tokenJson.refresh_token_created_at;
       const daysOld = age / 86400000;
       if (age > REFRESH_TOKEN_MAX_AGE_MS) {

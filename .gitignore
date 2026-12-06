@@ -3,3 +3,6 @@ node_modules/
 tokens/
 *.db
 context/
+
+# ローカル実行のログ
+logs/
