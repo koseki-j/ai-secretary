@@ -1,0 +1,25 @@
+# ================================================================
+# AI秘書 — 目覚まし役（Renderの無料プランが寝ないように定期アクセス）
+# Renderは15分アクセスがないと眠り、寝起きの1通目のLINEに返事できないことがある。
+# 5分ごとに /health を叩いて起こしておく（GitHubの混雑で間隔が延びることあり）。
+# GitHub Secrets に KEEPALIVE_URL（例: https://ai-secretary-xxxx.onrender.com/health）を登録すること。
+# ================================================================
+name: 目覚まし役（Render keep-alive）
+
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: /health にアクセス
+        env:
+          KEEPALIVE_URL: ${{ secrets.KEEPALIVE_URL }}
+        run: |
+          if [ -z "$KEEPALIVE_URL" ]; then echo "KEEPALIVE_URL が未設定"; exit 0; fi
+          curl -fsS --max-time 120 --retry 2 "$KEEPALIVE_URL" > /dev/null && echo "OK"
+

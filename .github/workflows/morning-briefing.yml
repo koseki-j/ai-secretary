@@ -5,9 +5,9 @@
 name: ブリーフィング（朝8時・夜20時 JST）
 
 on:
-  schedule:
-    - cron: '0 23 * * *'   # UTC 23:00 = JST 08:00（朝）
-    - cron: '0 11 * * *'   # UTC 11:00 = JST 20:00（夜）
+  # schedule: 自動実行は停止中（Secrets未登録のため。朝のお知らせはPCのWindowsタスクで送信）
+  #   - cron: '0 23 * * *'   # UTC 23:00 = JST 08:00（朝）
+  #   - cron: '0 11 * * *'   # UTC 11:00 = JST 20:00（夜）
   workflow_dispatch:
     inputs:
       type:
