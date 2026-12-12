@@ -25,7 +25,7 @@ async function withRetry(fn, maxRetries = 2, delayMs = 3000) {
 }
 
 // 環境変数からカレンダー構成を読む。
-//   GOOGLE_CALENDAR_IDS = "koseki.ousama.yakiniku@gmail.com:王様, primary:個人"
+//   GOOGLE_CALENDAR_IDS = "shop@example.com:お店, primary:個人"
 //     （カンマ区切り。各要素は "id" か "id:ラベル"。id はカレンダーID＝共有元のメールアドレス or "primary"）
 //   未設定なら従来どおり primary 1本（後方互換）。
 // カレンダーIDのメールアドレスに ":" は含まれないため、最初の ":" までを id、残りをラベルとする。
